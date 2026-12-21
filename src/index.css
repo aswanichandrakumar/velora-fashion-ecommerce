@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-velora-black: #111111;
+  --color-velora-white: #FFFFFF;
+  --color-velora-sand: #D8C7AF;
+  --color-velora-cream: #F7F6F2;
+  --color-velora-text: #242424;
+  --color-velora-muted: #858585;
+
+  --font-serif-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-serif-editorial: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans-alt: "Manrope", "Inter", system-ui, sans-serif;
+}
+
+:root {
+  --velora-primary: #111111;
+  --velora-secondary: #FFFFFF;
+  --velora-accent: #D8C7AF;
+  --velora-bg: #F7F6F2;
+  --velora-text: #242424;
+  --velora-muted: #858585;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #F7F6F2;
+  color: #242424;
+  font-family: "Inter", "Manrope", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: #F7F6F2;
+  color: #242424;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+}
+
+.font-editorial {
+  font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+}
+
+.font-body {
+  font-family: "Inter", "Manrope", system-ui, sans-serif;
+}
+
+/* Custom thin editorial scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F7F6F2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8C7AF;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #111111;
+}
+
+/* Subtle architectural line reveal */
+.editorial-underline {
+  position: relative;
+}
+
+.editorial-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
